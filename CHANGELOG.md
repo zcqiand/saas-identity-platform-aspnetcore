@@ -5,6 +5,12 @@
 
 ## [Unreleased]
 
+- chore(env): .env.test PG_DATABASE / DATABASE_URL / DATABASE_NAME saas_dev→saas_test
+  （2026-11-25 人批立项，saas_dev 空库二度事件防复发②——测试态永不指 _dev；
+  既有 PG 真库测试本就连 saas_test，此改令 env 声明与实际一致）。key 集合不变，
+  L0.5 键集门不受影响。兄弟仓同步清单：shared（seed-db CLI _dev 护栏 + 同改）/
+  springboot（同改）。
+
 - chore(rename): 系统显示名统一（suite 全家族批）——「实验室管理系统」→「建筑工程实验室管理系统」；「身份平台」名称位（标题/品牌/包描述/UI 标签）→「SaaS 多租户多应用身份平台」，行文短称保留。同批兄弟仓同节奏提交。
 
 ## [0.3.29] — 2026-09-04
