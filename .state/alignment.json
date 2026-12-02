@@ -6,7 +6,7 @@
     "features": 13,
     "items": 55
   },
-  "warnings_total": 108,
+  "warnings_total": 107,
   "warnings": {
     "已上线但无设计映射": [
       "M00.F01.I01",
@@ -63,7 +63,6 @@
       "M00.F04.I01",
       "M01.F02.I01",
       "M04.F01.I03",
-      "M04.F03.I03",
       "M04.F04.I03",
       "M04.F04.I05",
       "M04.F04.I07"
@@ -204,9 +203,11 @@
         "Saas.Identity.AspNetCore.Tests.TenantMembersControllerTests.MembersGet_returnsFlatView_addressableByUserId",
         "Saas.Identity.AspNetCore.Tests.TenantMembersControllerTests.MembersGet_roleIds_returnJoinRowsVerbatim_crossTenantRoleIncluded",
         "Saas.Identity.AspNetCore.Tests.TenantMembersControllerTests.MembersGet_statusFilter_usesDbValueNotEnumNumber",
+        "output\\saas-identity-platform-contract-test\\tests\\admin-users-search.test.ts:1121 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\tenant-members-read.test.ts:1021 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\tenant-members-read.test.ts:2597 (path)",
-        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write-2.test.ts:1324 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-relink.test.ts:1201 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write-2.test.ts:1396 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write.test.ts:987 (path)"
       ],
       "entry": []
@@ -219,9 +220,11 @@
       "flows": [],
       "designs": [],
       "tests": [
+        "output\\saas-identity-platform-contract-test\\tests\\admin-users-search.test.ts:1121 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\tenant-members-read.test.ts:1021 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\tenant-members-read.test.ts:2597 (path)",
-        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write-2.test.ts:1324 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-relink.test.ts:1201 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write-2.test.ts:1396 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write.test.ts:987 (path)"
       ],
       "entry": []
@@ -270,7 +273,8 @@
       "flows": [],
       "designs": [],
       "tests": [
-        "Saas.Identity.AspNetCore.Tests.TenantMembersControllerTests.Invitations_createsInvitedUserAndActiveMember_nestedViewUnchanged"
+        "Saas.Identity.AspNetCore.Tests.TenantMembersControllerTests.Invitations_createsInvitedUserAndActiveMember_nestedViewUnchanged",
+        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write-2.test.ts:8595 (annot)"
       ],
       "entry": []
     },
@@ -742,6 +746,7 @@
       "flows": [],
       "designs": [],
       "tests": [
+        "Saas.Identity.AspNetCore.Tests.OauthTokenRaceTests.Exchange_replayAfterClaimIsRejected_andLoserIssuesNothing",
         "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:11105 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:12055 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:6035 (path)",
@@ -758,7 +763,9 @@
       "requirements": [],
       "flows": [],
       "designs": [],
-      "tests": [],
+      "tests": [
+        "Saas.Identity.AspNetCore.Tests.OauthTokenRaceTests.Rotate_revokesOldRefresh_reuseIsRejected"
+      ],
       "entry": []
     },
     "M04.F04.I01": {
@@ -848,6 +855,7 @@
       "flows": [],
       "designs": [],
       "tests": [
+        "Saas.Identity.AspNetCore.Tests.MeControllerMenusSentinelTests.Menus_rootSentinel_parentIdSerializesNull_notZeroUuid",
         "output\\saas-identity-platform-contract-test\\tests\\me.test.ts:2343 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\me.test.ts:2609 (path)"
       ],

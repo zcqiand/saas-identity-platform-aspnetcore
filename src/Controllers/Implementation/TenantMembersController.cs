@@ -127,7 +127,7 @@ public class TenantMembersController : TenantMembersControllerBase
             : q.FirstOrDefaultAsync();
     }
 
-    public override async Task<Response5> MembersGet(string tenantId, int? page, int? pageSize, TenantMemberStatus? status)
+    public override async Task<Response6> MembersGet(string tenantId, int? page, int? pageSize, TenantMemberStatus? status)
     {
         _guard.VerifyPathTenant(tenantId);
         var tid = Guid.Parse(tenantId);
@@ -150,7 +150,7 @@ public class TenantMembersController : TenantMembersControllerBase
         var userMap = await _db.SysUsers
             .Where(u => userIds.Contains(u.Id))
             .ToDictionaryAsync(u => u.Id);
-        return new Response5
+        return new Response6
         {
             Items = items
                 .Select(m => ToFlatView(m, userMap.GetValueOrDefault(m.UserId) ?? new DbUser()))

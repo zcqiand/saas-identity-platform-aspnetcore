@@ -41,7 +41,7 @@ public class TenantApplicationsController : TenantApplicationsControllerBase
         CreatedAt = new DateTimeOffset(DateTime.SpecifyKind(e.CreatedAt, DateTimeKind.Utc)),
     };
 
-    public override async Task<Response4> ApplicationsGet(string tenantId, int? page, int? pageSize)
+    public override async Task<Response5> ApplicationsGet(string tenantId, int? page, int? pageSize)
     {
         _guard.VerifyPathTenant(tenantId);
         var tid = Guid.Parse(tenantId);
@@ -52,7 +52,7 @@ public class TenantApplicationsController : TenantApplicationsControllerBase
             .OrderByDescending(ta => ta.CreatedAt)
             .Skip(p * ps).Take(ps).ToListAsync();
         var total = await _db.TenantApplications.CountAsync(ta => ta.TenantId == tid);
-        return new Response4
+        return new Response5
         {
             Items = items.Select(ToDto).ToList(),
             Page = p,

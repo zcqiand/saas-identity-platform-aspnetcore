@@ -4,6 +4,7 @@
 
 
 ## [Unreleased]
+- chore(gen-shared 2026-12-02)：marker 刷至 shared 5012195（REQ-2026-038 契约补登消费侧对齐）。**NSwag 匿名响应类型编号整体 +1 平移**（新 op 插入把 Response3~6 挤到 Response4~7，语义不变）——4 个手写 Implementation 控制器签名随批平移（OAuth Authorize→Response4 / ApplicationsGet→Response5 / MembersGet→Response6 / RolesGet→Response7，8 处机械替换）；生成面新增 AdminUsersController/Response7 等产物（服务端未实现 GET /admin/users，live CT admin-users 断言对其红=既定同步欠账状态）。family marker 收敛批成员（nextjs 主批同节奏）。
 
 - chore(env): .env.test PG_DATABASE / DATABASE_URL / DATABASE_NAME saas_dev→saas_test
   （2026-11-25 人批立项，saas_dev 空库二度事件防复发②——测试态永不指 _dev；

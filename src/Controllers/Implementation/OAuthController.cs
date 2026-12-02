@@ -48,7 +48,7 @@ public class OauthController : OauthControllerBase
     }
 
     // M04.F03.I01 — 授权码签发
-    public override async Task<Response3> Authorize(AuthorizeCodeRequest body)
+    public override async Task<Response4> Authorize(AuthorizeCodeRequest body)
     {
         // 2026-08-29 修 saas-vue / saas-react → saas-aspnetcore 跨域 POST 401:
         // saasSession cookie 写了 SameSite=Lax,跨子域 POST fetch 浏览器不自动带 cookie
@@ -122,7 +122,7 @@ public class OauthController : OauthControllerBase
         _db.OauthCodes.Add(oauthCode);
         await _db.SaveChangesAsync();
 
-        return new Response3
+        return new Response4
         {
             Code = code,
             State = body.State,

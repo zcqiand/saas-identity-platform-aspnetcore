@@ -33,7 +33,7 @@ namespace Saas.Identity.AspNetCore.Controllers.Generated
 
         [System.Text.Json.Serialization.JsonPropertyName("items")]
         [System.ComponentModel.DataAnnotations.Required]
-        public System.Collections.Generic.List<SysRole> Items { get; set; } = new System.Collections.Generic.List<SysRole>();
+        public System.Collections.Generic.List<TenantMemberUserView> Items { get; set; } = new System.Collections.Generic.List<TenantMemberUserView>();
 
         /// <summary>
         /// 页码，0 基（Spring Data Pageable）：首页 page=0。

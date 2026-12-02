@@ -45,7 +45,7 @@ public class TenantRolesController : TenantRolesControllerBase
         UpdatedAt = new DateTimeOffset(DateTime.SpecifyKind(e.UpdatedAt, DateTimeKind.Utc)),
     };
 
-    public override async Task<Response6> RolesGet(string tenantId, string? clientId, int? page, int? pageSize)
+    public override async Task<Response7> RolesGet(string tenantId, string? clientId, int? page, int? pageSize)
     {
         _guard.VerifyPathTenant(tenantId);
         var tid = Guid.Parse(tenantId);
@@ -59,7 +59,7 @@ public class TenantRolesController : TenantRolesControllerBase
         // 此前 DESC 让 normalize 后第 5 行起与 oracle 分叉；显式 created_at ASC, id ASC 对齐。
         var items = await q.OrderBy(r => r.CreatedAt).ThenBy(r => r.Id).Skip(p * ps).Take(ps).ToListAsync();
         var total = await q.CountAsync();
-        return new Response6
+        return new Response7
         {
             Items = items.Select(ToDto).ToList(),
             Page = p,

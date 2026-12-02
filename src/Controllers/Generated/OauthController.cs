@@ -32,7 +32,7 @@ namespace Saas.Identity.AspNetCore.Controllers.Generated
     {
         /// <returns>The request has succeeded.</returns>
         [Microsoft.AspNetCore.Mvc.HttpPost, Microsoft.AspNetCore.Mvc.Route("api/v1/oauth/authorize")]
-        public abstract System.Threading.Tasks.Task<Response3> Authorize([Microsoft.AspNetCore.Mvc.FromBody] [Microsoft.AspNetCore.Mvc.ModelBinding.BindRequired] AuthorizeCodeRequest body);
+        public abstract System.Threading.Tasks.Task<Response4> Authorize([Microsoft.AspNetCore.Mvc.FromBody] [Microsoft.AspNetCore.Mvc.ModelBinding.BindRequired] AuthorizeCodeRequest body);
 
         /// <returns>The request has succeeded.</returns>
         [Microsoft.AspNetCore.Mvc.HttpPost, Microsoft.AspNetCore.Mvc.Route("api/v1/oauth/token")]
