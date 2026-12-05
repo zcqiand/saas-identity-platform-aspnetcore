@@ -136,6 +136,8 @@
       "flows": [],
       "designs": [],
       "tests": [
+        "Saas.Identity.AspNetCore.Tests.TenantStatusTwoStateTests.MapTenantStatus_readsTwoStateCanonical(db: 0, expected: Suspended)",
+        "Saas.Identity.AspNetCore.Tests.TenantStatusTwoStateTests.MapTenantStatus_readsTwoStateCanonical(db: 1, expected: Active)",
         "output\\saas-identity-platform-contract-test\\tests\\admin-tenants.test.ts:1024 (path)"
       ],
       "entry": []
@@ -164,7 +166,9 @@
         "Saas.Identity.AspNetCore.Tests.TenantGuardTests.VerifyPathTenant_acceptsMatch",
         "Saas.Identity.AspNetCore.Tests.TenantGuardTests.VerifyPathTenant_throwsOnMismatch",
         "Saas.Identity.AspNetCore.Tests.TenantGuardTests.VerifyPathTenant_throwsWhenJwtMissing_evenInDev",
-        "Saas.Identity.AspNetCore.Tests.TenantRoleMenusControllerTests.RoleMenus_ops_guardRejectsForeignTenant"
+        "Saas.Identity.AspNetCore.Tests.TenantRoleMenusControllerTests.RoleMenus_ops_guardRejectsForeignTenant",
+        "Saas.Identity.AspNetCore.Tests.TenantStatusTwoStateTests.TenantsGet_readsTwoStateCanonical(dbStatus: 0, expected: Suspended)",
+        "Saas.Identity.AspNetCore.Tests.TenantStatusTwoStateTests.TenantsGet_readsTwoStateCanonical(dbStatus: 1, expected: Active)"
       ],
       "entry": []
     },
@@ -176,7 +180,10 @@
       "flows": [],
       "designs": [],
       "tests": [
-        "Saas.Identity.AspNetCore.Tests.PartialUpdateSemanticsTests.TenantsPatch_withoutStatus_keepsOriginalStatus"
+        "Saas.Identity.AspNetCore.Tests.PartialUpdateSemanticsTests.TenantsPatch_withoutStatus_keepsOriginalStatus",
+        "Saas.Identity.AspNetCore.Tests.TenantStatusTwoStateTests.TenantsPatch_suspended_roundTripsDbZero",
+        "Saas.Identity.AspNetCore.Tests.TenantStatusTwoStateTests.ToDbTenantStatus_writesTwoStateCanonical(status: Active, expected: 1)",
+        "Saas.Identity.AspNetCore.Tests.TenantStatusTwoStateTests.ToDbTenantStatus_writesTwoStateCanonical(status: Suspended, expected: 0)"
       ],
       "entry": []
     },

@@ -43,11 +43,13 @@ public static class StatusEnumMaps
         _ => (short)0,
     };
 
-    // tenant.status：DB 1=active, 2=suspended（生成枚举值域 active/suspended，见 openapi.yaml）
+    // tenant.status：DB 两态正典（2026-12-05 人裁，全家族 tenant status 两态收敛批）
+    // 1=active / 0=suspended，弃 1/2 制。读侧非 1 即 suspended
+    //（生成枚举值域 active/suspended，见 openapi.yaml；重浇前存量 2/3 老行读 suspended，两态语义下正确）。
     public static TenantStatus MapTenantStatus(short db)
         => db == 1 ? TenantStatus.Active : TenantStatus.Suspended;
 
-    // MapTenantStatus 反向（PATCH 写入用）
+    // MapTenantStatus 反向（PATCH 写入用）：active→1，suspended→0
     public static short ToDbTenantStatus(TenantStatus s)
-        => s == TenantStatus.Active ? (short)1 : (short)2;
+        => s == TenantStatus.Active ? (short)1 : (short)0;
 }

@@ -27,7 +27,7 @@ public class AdminTenantsController : AdminTenantsControllerBase
         Id = e.Id,
         TenantKey = e.TenantKey,
         Name = e.Name,
-        Status = StatusEnumMaps.MapTenantStatus(e.Status), // DB 1=active, 2=suspended（裸 cast off-by-one 已修）
+        Status = StatusEnumMaps.MapTenantStatus(e.Status), // DB 两态正典（2026-12-05 人裁）：1=active / 0=suspended，弃 1/2 制
         CreatedAt = new DateTimeOffset(DateTime.SpecifyKind(e.CreatedAt, DateTimeKind.Utc)),
         UpdatedAt = new DateTimeOffset(DateTime.SpecifyKind(e.UpdatedAt, DateTimeKind.Utc)),
     };

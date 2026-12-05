@@ -4,6 +4,15 @@
 
 
 ## [Unreleased]
+- fix(tenant): tenant status 读写两侧两态正典 **1=active / 0=suspended**（2026-12-05 人裁，
+  全家族 tenant status 两态收敛批；弃 1/2 制）。`StatusEnumMaps.ToDbTenantStatus` 写侧
+  Suspended 2→0（读侧 `MapTenantStatus` 本就非 1 即 suspended，行为不变仅注记转正）；
+  `AdminTenantsController.ToDto` 注记两态正典化；`PartialUpdateSemanticsTests` 构造行
+  suspended 载荷 2→0。新增 `TenantStatusTwoStateTests`：读侧/写侧映射两态断言 +
+  PATCH suspended↔active DB 往返断言（InMemory 构造行承载，不依赖重浇；重浇前存量
+  2/3 老行读 suspended，两态语义下正确）。兄弟仓同步清单：nextjs / rails / laravel /
+  springboot / fastapi / shared（同批各自两态收敛，见各仓 CHANGELOG）。
+
 - chore(gen-shared 2026-12-02)：marker 刷至 shared 5012195（REQ-2026-038 契约补登消费侧对齐）。**NSwag 匿名响应类型编号整体 +1 平移**（新 op 插入把 Response3~6 挤到 Response4~7，语义不变）——4 个手写 Implementation 控制器签名随批平移（OAuth Authorize→Response4 / ApplicationsGet→Response5 / MembersGet→Response6 / RolesGet→Response7，8 处机械替换）；生成面新增 AdminUsersController/Response7 等产物（服务端未实现 GET /admin/users，live CT admin-users 断言对其红=既定同步欠账状态）。family marker 收敛批成员（nextjs 主批同节奏）。
 
 - chore(env): .env.test PG_DATABASE / DATABASE_URL / DATABASE_NAME saas_dev→saas_test

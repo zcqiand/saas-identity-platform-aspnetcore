@@ -1,22 +1,14 @@
 {
-  "schema": 1,
-  "project": "saas-identity-platform-aspnetcore",
-  "current_task": "2026-11-25 saas_dev 空库二度事件防复发②本仓份落地：.env.test 三键 saas_dev→saas_test（gate 10:10 全绿实证）",
-  "last_session_at": "2026-11-25",
+  "current_task": "admin-users 全链批收官（2026-12-03，commit d59e41f）",
   "done": [
-    "2026-11-25: .env.test PG_DATABASE / DATABASE_URL / DATABASE_NAME 三键 saas_dev→saas_test（2026-11-25 人批立项，防复发②；key 集合不变 L0.5 过）；CHANGELOG 同批。gate 10:10 全绿（MeMenusPgTest 真库链不受影响）"
+    "d59e41f：NSwag Response3~6→4~7 重编号 +1 平移（4 控制器 8 处机械替换）+ AdminUsersController.cs/Response7.cs 新件；gate 全绿；债务入账（重编号系 gen-shared marker 落后 shared HEAD 的连带，根治=marker 人批项）"
   ],
-  "next": [
-    "无代码欠账"
-  ],
+  "next": "无代码欠账。挂账：NSwag 重编号债务（marker 人批项 root fix）",
   "open_questions": [],
   "dont": [
-    "gate 前必须杀掉 5104 端口的 dotnet 进程（exe 锁 → MSB3027 假红）；用端口反查杀，别按 dotnet 进程名",
-    "不要给 Npgsql 连接串加 env 默认值兜底（ADR-0019 硬规则）",
-    "scaffold 门认 DATABASE_URL：误连 lab 库会生成 25 个 lab 实体落盘并触发 L5 trace 陈旧（Task 6 R2/R3 两次实证）"
+    "gate/起服前杀 5104 端口 dotnet（exe 锁 MSB3027 假红）；端口反查杀，别按进程名",
+    "起服 ASPNETCORE_URLS='http://127.0.0.1:5104'（缺省落 5000）；.env.local 启动期读",
+    "scaffold 门认 DATABASE_URL：误连 lab 库会生成 25 个 lab 实体落盘"
   ],
-  "last_gate_passed_at": "2026-11-25T10:10:36+0800 (全绿)",
-  "active_branch": "master",
-  "ahead_of_origin": "0",
-  "last_session_summary": "防复发②三键改指 saas_test，gate 全绿。已提交 69192ec（本地，未 push）"
+  "active_branch": "master"
 }

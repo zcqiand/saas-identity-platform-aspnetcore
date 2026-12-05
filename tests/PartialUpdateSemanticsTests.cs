@@ -59,7 +59,7 @@ public class PartialUpdateSemanticsTests
         db.Tenants.Add(new DbTenant
         {
             Id = Guid.NewGuid(), TenantKey = "t-partial", Name = "old-name",
-            Status = 2, // suspended
+            Status = 0, // suspended（两态正典 0=停用，2026-12-05 人裁；弃 1/2 制）
             CreatedAt = DateTime.UtcNow, UpdatedAt = DateTime.UtcNow,
         });
         db.SaveChanges();
