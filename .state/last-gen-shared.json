@@ -1,8 +1,8 @@
 {
-  "api_synced_sha": "501219570c694dc29e0d084e9d35c113c724c439",
-  "api_synced_at": "2026-12-02T15:26:22.476445+00:00",
+  "api_synced_sha": "3661c6addb5b619901f8eed4dc8eebfc07656790",
+  "api_synced_at": "2026-12-05T12:18:54.049984+00:00",
   "api_synced_cmd": "gen-shared.sh",
-  "shared_sha": "0bdc4b7b55fe6e8b5fe80a1461ffe2f566dbb937",
+  "shared_sha": "3661c6addb5b619901f8eed4dc8eebfc07656790",
   "consumer_repo": "saas-identity-platform-aspnetcore",
   "db_synced_sha": "0bdc4b7b55fe6e8b5fe80a1461ffe2f566dbb937",
   "db_synced_at": "2026-12-05T11:56:29.964432+00:00",
