@@ -1,14 +1,18 @@
 {
-  "current_task": "admin-users 全链批收官（2026-12-03，commit d59e41f）",
+  "current_task": "tenant 两态收敛批收官（2026-12-05，ADR-0057，commit 6f54bd8）",
   "done": [
-    "d59e41f：NSwag Response3~6→4~7 重编号 +1 平移（4 控制器 8 处机械替换）+ AdminUsersController.cs/Response7.cs 新件；gate 全绿；债务入账（重编号系 gen-shared marker 落后 shared HEAD 的连带，根治=marker 人批项）"
+    "6f54bd8：StatusEnumMaps.cs MapTenantStatus/ToDbTenantStatus 两态正典 1/0 + AdminTenantsController 注记清除；InMemory 两态往返测试；红先证据在案；gate L0-L5 exit 0；CHANGELOG 同步清单"
   ],
-  "next": "无代码欠账。挂账：NSwag 重编号债务（marker 人批项 root fix）",
-  "open_questions": [],
+  "next": "无代码欠账。挂账：NSwag 重编号债务（gen-shared marker 人批项 root fix）",
+  "open_questions": [
+    "prod UPDATE 待人批（ADR-0057 收官件）"
+  ],
   "dont": [
-    "gate/起服前杀 5104 端口 dotnet（exe 锁 MSB3027 假红）；端口反查杀，别按进程名",
-    "起服 ASPNETCORE_URLS='http://127.0.0.1:5104'（缺省落 5000）；.env.local 启动期读",
-    "scaffold 门认 DATABASE_URL：误连 lab 库会生成 25 个 lab 实体落盘"
+    "gate/起服前杀 5104 端口 dotnet（exe 锁 MSB3027 假红）；端口反查杀",
+    "gate L4 是 dotnet test --no-build：改测试后先跑 plain dotnet test 重建再门，否则陈旧 DLL 假红/假绿",
+    "scaffold 门认 DATABASE_URL：误连 lab 库会生成 lab 实体落盘"
   ],
-  "active_branch": "master"
+  "last_gate_passed_at": "2026-12-05 (L0-L5 全绿)",
+  "active_branch": "master",
+  "last_session_summary": "两态批 T8 读写两侧 1/0 6f54bd8"
 }
