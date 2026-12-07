@@ -82,6 +82,25 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             // secret 缺失必须显式失败，并指出缺哪个 key、去哪配（CLAUDE.md 硬规则）。
             IssuerSigningKey = BuildJwtSigningKey(builder.Configuration),
         };
+        // 2026-12-07 安全根修批：admin 面（AdminTenants/AdminClients/ClientMenus 三控制器
+        // 补 [Authorize]）匿名/坏 token 请求走 JwtBearer challenge，默认只回裸 401 空 body。
+        // 这里统一写仓内既有 UNAUTHORIZED 形状 { code, message }（UseExceptionHandler 的
+        // UnauthorizedAccessException 分支 / nextjs tenant-guard.ts tenantGuardErrorToResponse
+        // 同构），CT 四方比对与前端错误处理拿到一致 body。
+        options.Events = new JwtBearerEvents
+        {
+            OnChallenge = async context =>
+            {
+                context.HandleResponse();
+                context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                context.Response.ContentType = "application/json";
+                await context.Response.WriteAsJsonAsync(new
+                {
+                    code = "UNAUTHORIZED",
+                    message = "Missing or invalid Bearer token",
+                });
+            },
+        };
     });
 
 // CORS — 允许跨 origin 调本后端的白名单。dev 期 localhost 列表,

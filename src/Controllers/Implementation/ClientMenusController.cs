@@ -14,6 +14,7 @@ namespace Saas.Identity.AspNetCore.Controllers.Implementation;
 /// DTO：Menu → SysMenu；MenuType → SysMenuType；MenuStatus enum 取消，status 改 int。
 /// CreatedAt 是 DateTimeOffset（NSwag emit），不再是 DateTime。
 /// </summary>
+[Microsoft.AspNetCore.Authorization.Authorize] // 2026-12-07 安全根修：admin/client-menus 面匿名可达缺陷（证据+矩阵见 commit）——nextjs 正典 verifyPathTenant 同面全 401；[Authorize] 走 JwtBearer challenge（OnChallenge 统一写 UNAUTHORIZED body）
 public class ClientMenusController : ClientMenusControllerBase
 {
     private readonly AppDbContext _db;

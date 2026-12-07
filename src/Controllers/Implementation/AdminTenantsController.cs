@@ -16,6 +16,7 @@ namespace Saas.Identity.AspNetCore.Controllers.Implementation;
 /// Tenant.Settings 字段 9/7 重组 DROP（迁 tenant_settings 单独表未实现）；
 /// CreateTenantRequest / UpdateTenantRequest 字段名同步重命名。
 /// </summary>
+[Microsoft.AspNetCore.Authorization.Authorize] // 2026-12-07 安全根修：admin/client-menus 面匿名可达缺陷（证据+矩阵见 commit）——nextjs 正典 verifyPathTenant 同面全 401；[Authorize] 走 JwtBearer challenge（OnChallenge 统一写 UNAUTHORIZED body）
 public class AdminTenantsController : AdminTenantsControllerBase
 {
     private readonly AppDbContext _db;

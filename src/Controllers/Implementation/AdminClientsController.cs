@@ -17,6 +17,7 @@ namespace Saas.Identity.AspNetCore.Controllers.Implementation;
 /// clientId 比对语义：字符串列 oauth_clients.client_id（与 public ClientsController 一致，非 UUID）。
 /// ClientSecret 只入库不回传（DTO 无该字段——M04.F01.I03 密钥仅回指纹约定的最小实现）。
 /// </summary>
+[Microsoft.AspNetCore.Authorization.Authorize] // 2026-12-07 安全根修：admin/client-menus 面匿名可达缺陷（证据+矩阵见 commit）——nextjs 正典 verifyPathTenant 同面全 401；[Authorize] 走 JwtBearer challenge（OnChallenge 统一写 UNAUTHORIZED body）
 public class AdminClientsController : AdminClientsControllerBase
 {
     private readonly AppDbContext _db;

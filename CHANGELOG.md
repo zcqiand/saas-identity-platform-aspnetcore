@@ -4,6 +4,31 @@
 
 
 ## [Unreleased]
+- fix(security): **admin 面匿名可达缺陷根修（2026-12-07 prod 实测定性）**——匿名 GET
+  `/api/v1/admin/tenants` 曾 200 真实租户数据、匿名 POST 空 body 400 穿透到 handler
+  （MalformedBodyFilter），而 nextjs/springboot/rails/fastapi/laravel/go 五 peer 同端点
+  无凭据全 401。根因：Program.cs 管道 UseAuthentication/UseAuthorization 在但无任何
+  [Authorize]/FallbackPolicy，三控制器零鉴权检查，SaasSessionMiddleware 只注入 Items 不拦。
+  修法：`AdminTenantsController`（5 op）/ `AdminClientsController`（6 op）/
+  `ClientMenusController`（7 op）补 `[Authorize]`（实现类属性级，Generated 产物零触碰）；
+  JwtBearer `Events.OnChallenge` 统一写仓内既有 UNAUTHORIZED 形状 `{ code, message }`
+  （与 UseExceptionHandler 的 UnauthorizedAccessException 分支 / nextjs
+  `tenantGuardErrorToResponse` 同构），匿名/坏 token 一律 401。公开面不动：/health、/
+  →swagger、/swagger、auth/login、auth/logout、oauth/authorize、oauth/token（自管
+  session/bearer 语义）、GET `/api/v1/clients/{clientId}`（M04.F01 公共读侧设计免鉴权）；
+  已自守面不动：me/*（自带 401 throw）、tenants/{tenantId}/*（TenantGuard 缺 claim
+  throw → 401）。TDD：新增 `AdminSurfaceAuthTests` 12 例（7 红先证 200/400/404 穿透，
+  修复后 12/12 绿；L4 门红证 `.state/red.json` levels=[L4] 在案）。**契约面注意**：
+  shared OpenAPI/tsp 对全部 op **未声明 security/401**（修后 live 复核待做）——本修复按
+  peer 事实契约对齐，契约补声明（admin 面 + client-menus 面 op 级 401 响应）交人裁另批，
+  本仓未动 shared。CT 对照：contract-test 对 admin 面**无匿名 401 断言**（admin-tenants
+  等测试全程 alice Bearer，故缺陷期 CT 长期绿）；新增匿名 401 断言提案已列批报告未提交。
+- chore(cors): deploy 脚本 + `.env.example` 补 saas-angular origin（X15 进 deploy 链
+  前置件，写法照抄 nextjs 仓正典）——deploy/saas-identity-platform-aspnetcore.sh 三处
+  （bootstrap printf 初值 / append_if_missing 缺省值 / origin 级 reconcile loop）与
+  `.env.example` dev 表补 prod origin `https://saas-angular.xiangru.uk` /
+  dev origin `http://localhost:5112`。存量 env-file 老白名单由 reconcile loop 自愈补齐。
+
 - fix(tenant): tenant status 读写两侧两态正典 **1=active / 0=suspended**（2026-12-05 人裁，
   全家族 tenant status 两态收敛批；弃 1/2 制）。`StatusEnumMaps.ToDbTenantStatus` 写侧
   Suspended 2→0（读侧 `MapTenantStatus` 本就非 1 即 suspended，行为不变仅注记转正）；
