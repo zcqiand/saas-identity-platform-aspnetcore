@@ -233,7 +233,7 @@ public class TenantMembersControllerTests
     }
 
     [Fact]
-    [Trait("Fn", "M00.F02.I07")]
+    [Trait("Fn", "M01.F02.I01")] // 2026-12-08 人裁①清理：原锚 M00.F02.I07（接受邀请）已废弃；本测试实为角色全量覆盖（M01.F02.I01 分配角色），旧锚系错挂
     public async Task RolesPut_replacesRoles_withinTenantScope()
     {
         var (db, ctrl) = Make("members-put-roles");

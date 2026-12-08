@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "approved": false,
+  "base_sha": "707b8a310975146a",
+  "summary": "M00.F02.I06/I07 废弃镜像（2026-12-08 人裁①：invitations 链全家族退役，shared 正典同批）",
+  "changes": [
+    {
+      "id": "M00.F02.I06",
+      "action": "废弃",
+      "name": "邀请成员",
+      "reason": "已废弃（2026-12-08 人裁①：invitations 链全家族退役，替代=搜索选人直建 M00.F02.I02；tsp op 同批移除）"
+    },
+    {
+      "id": "M00.F02.I07",
+      "action": "废弃",
+      "name": "接受邀请",
+      "reason": "已废弃（依赖 I06 邀请链，宿主退役后不可实现，全家族从未交付；2026-12-08 人裁① 随批）"
+    }
+  ],
+  "sync_files": [],
+  "applied_at": "2026-12-08T21:50:19+0800"
+}

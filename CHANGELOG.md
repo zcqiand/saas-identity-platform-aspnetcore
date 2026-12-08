@@ -4,6 +4,15 @@
 
 
 ## [Unreleased]
+- docs(tree)+test: **M00.F02.I06/I07 废弃镜像落盘 + 错锚清理（2026-12-08 人裁①，
+  用户令「改成已废弃并清理相关内容」）**——function-tree.md 两行原位翻转镜像
+  shared 正典（~~划线+已废弃注记+状态已废弃，tree_change --approve 令牌正门，
+  sha 707b8a310975146a 写后焚账，提案归档 tree-change.applied.json）；
+  TenantMembersControllerTests RolesPut 错锚 M00.F02.I07→M01.F02.I01（本测试
+  实为角色全量覆盖=分配角色，旧锚系错挂；trace_cmd 重产 93 测试 I07 清零）；
+  flow-function-map.md M01.F01.I02 行 INVITED 并存注记更新为已退役指引。
+  部署注记：v0.3.40-20261208 已上线（鉴权根修+①③回放，prod 匿名 admin 401
+  +CORS saas-angular 回显实测），树文落盘晚于 tag（下一 tag 随带）。
 - refactor(contract 回放 2026-12-08 人裁①③批)：**invitations 退役 + oauth authorize
   scope 必填**，shared 0aa9bf7（Phase A）回放本仓。
   ①shared op `POST /tenants/{tenantId}/members/invitations`（M00.F02.I06）移除
