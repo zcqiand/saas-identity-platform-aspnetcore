@@ -46,7 +46,8 @@ namespace Saas.Identity.AspNetCore.Controllers.Generated
         public AuthorizeCodeRequestResponseType ResponseType { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("scope")]
-        public string? Scope { get; set; } = default!;
+        [System.ComponentModel.DataAnnotations.Required]
+        public string Scope { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("state")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]

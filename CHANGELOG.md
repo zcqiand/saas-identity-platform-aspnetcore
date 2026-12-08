@@ -4,6 +4,23 @@
 
 
 ## [Unreleased]
+- refactor(contract 回放 2026-12-08 人裁①③批)：**invitations 退役 + oauth authorize
+  scope 必填**，shared 0aa9bf7（Phase A）回放本仓。
+  ①shared op `POST /tenants/{tenantId}/members/invitations`（M00.F02.I06）移除
+  （nextjs 缺失 405 阻塞 flutter，人裁按退役处理；树 I06/I07 已废弃）——regen 后
+  Generated `TenantMembersController` 无 Invitations 抽象、`Body3.cs` 重编号
+  （原 Body4 email/mobile/status body 前移）；手写侧删 Invitations override /
+  ToNestedView / DtoNestedMemberView·DtoTenantMember·DtoSysUser 别名（I42 嵌套
+  view 仅 invitations 消费），`Status` 签名随 Body3；测试删 Invitations 嵌套
+  view 用例、Status 用例 Body4→Body3。②shared `AuthorizeCodeRequest.scope`
+  optional→required（`@minLength(1)`）——regen 后 NSwag 产 `[Required] public
+  string Scope`，ModelStateValidationFilter 缺 scope → 400 INVALID_REQUEST（与
+  老路径行为等价：缺 scope 曾 `?? ""` → INVALID_SCOPE 400，外部形状不变）；
+  新增回归锁 `OauthAuthorize_missingScope_returns400InvalidRequest`（契约约束
+  回归锁，5.13 先例；修复前该路径已 400，非 TDD 红面）。兄弟仓同步清单（同批
+  回放）：shared（主批）/ nextjs（零改动）/ rails / laravel / fastapi / kotlin /
+  springboot / contract-test / flutter（codegen + 邀请 UI 移除）；go / django
+  探明零改动。
 - fix(security): **admin 面匿名可达缺陷根修（2026-12-07 prod 实测定性）**——匿名 GET
   `/api/v1/admin/tenants` 曾 200 真实租户数据、匿名 POST 空 body 400 穿透到 handler
   （MalformedBodyFilter），而 nextjs/springboot/rails/fastapi/laravel/go 五 peer 同端点

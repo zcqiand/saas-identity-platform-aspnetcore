@@ -3,9 +3,6 @@ using DbUser = Saas.Identity.AspNetCore.Infrastructure.Persistence.Generated.Sys
 using DbMember = Saas.Identity.AspNetCore.Infrastructure.Persistence.Generated.TenantMember;
 using DbRole = Saas.Identity.AspNetCore.Infrastructure.Persistence.Generated.SysRole;
 using DtoMemberView = Saas.Identity.AspNetCore.Controllers.Generated.TenantMemberUserView;
-using DtoNestedMemberView = Saas.Identity.AspNetCore.Controllers.Generated.TenantMemberView;
-using DtoTenantMember = Saas.Identity.AspNetCore.Controllers.Generated.TenantMember;
-using DtoSysUser = Saas.Identity.AspNetCore.Controllers.Generated.SysUser;
 
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
@@ -16,7 +13,6 @@ using Saas.Identity.AspNetCore.Security;
 using Saas.Identity.AspNetCore.Infrastructure.Audit;
 
 // @impl M00.F02.I02 (book anchor xr-know-016)
-// @impl M00.F02.I06 (book anchor xr-know-016)
 // @impl M01.F02.I01 — book anchor (xr-know-016)
 
 namespace Saas.Identity.AspNetCore.Controllers.Implementation;
@@ -29,7 +25,7 @@ namespace Saas.Identity.AspNetCore.Controllers.Implementation;
 ///   - id = sys_user.id（路径 {userId} 同样寻址 sys_user.id，不是 tenant_member.id）
 ///   - 寻址键 (tenantId, userId)，roleIds = tenant_member_role ⨝ sys_role（sys_role.tenant_id 过滤）
 ///   - status 是 tenant_member.status（4 值，见 StatusEnumMaps）
-/// invitations 端点保持嵌套 TenantMemberView（I42 方案 C）不动。
+/// invitations 端点已退役（2026-12-08 人裁①，shared op 随契约移除；替代=创建成员直建）。
 /// </summary>
 public class TenantMembersController : TenantMembersControllerBase
 {
@@ -87,35 +83,6 @@ public class TenantMembersController : TenantMembersControllerBase
         }
         return dto;
     }
-
-    // invitations 专用嵌套视图（ADR-0032 保持不动）：{ member: TenantMember, user: SysUser, roles }
-    private static DtoNestedMemberView ToNestedView(DbMember m, DbUser u) => new()
-    {
-        Member = new DtoTenantMember
-        {
-            Id = m.Id,
-            UserId = m.UserId,
-            TenantId = m.TenantId,
-            MemberName = m.MemberName,
-            IsOwner = m.IsOwner,
-            Status = StatusEnumMaps.MapMemberStatus(m.Status),
-            CreatedAt = Utc(m.CreatedAt),
-            UpdatedAt = Utc(m.UpdatedAt),
-        },
-        User = new DtoSysUser
-        {
-            Id = u.Id,
-            Username = u.Username,
-            Email = u.Email,
-            Mobile = u.Mobile,
-            Status = StatusEnumMaps.MapUserStatus(u.Status),
-            FailedAttempts = u.FailedAttempts,
-            LockedUntil = u.LockedUntil != null ? Utc(u.LockedUntil.Value) : default,
-            CreatedAt = Utc(u.CreatedAt),
-            UpdatedAt = Utc(u.UpdatedAt),
-        },
-        Roles = m.Roles?.Select(r => r.Id.ToString()).ToList() ?? new List<string>(),
-    };
 
     // (tenantId, userId) 寻址 tenant_member 行；includeRoles=true 时预加载角色导航。
     private Task<DbMember?> FindMemberAsync(string tenantId, Guid userId, bool includeRoles)
@@ -198,36 +165,6 @@ public class TenantMembersController : TenantMembersControllerBase
         return ToFlatView(member, u);
     }
 
-    public override async Task<DtoNestedMemberView> Invitations(string tenantId, Body3 body)
-    {
-        _guard.VerifyPathTenant(tenantId);
-        var user = new DbUser
-        {
-            Id = Guid.NewGuid(),
-            Username = body.Email ?? Guid.NewGuid().ToString(),
-            Password = "",
-            Email = body.Email,
-            Status = 2, // invited（I42：invitation 建的是 status=2 invited 真 user 行，不是 1 active）
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow,
-        };
-        _db.SysUsers.Add(user);
-        var member = new DbMember
-        {
-            Id = Guid.NewGuid(),
-            TenantId = Guid.Parse(tenantId),
-            UserId = user.Id,
-            MemberName = user.Username, // 家族约定：invitation 响应 memberName = username（= email）
-            Status = 1, // member 立即 active（I42 oracle：user=invited, member=active）
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow,
-        };
-        _db.TenantMembers.Add(member);
-        await _db.SaveChangesAsync();
-        var u = await _db.SysUsers.FirstAsync(x => x.Id == member.UserId);
-        return ToNestedView(member, u);
-    }
-
     public override async Task<DtoMemberView> MembersGet(string tenantId, string userId)
     {
         _guard.VerifyPathTenant(tenantId);
@@ -284,7 +221,7 @@ public class TenantMembersController : TenantMembersControllerBase
         return ToFlatView(member, u);
     }
 
-    public override async Task<DtoMemberView> Status(string tenantId, string userId, Body4 body)
+    public override async Task<DtoMemberView> Status(string tenantId, string userId, Body3 body)
     {
         _guard.VerifyPathTenant(tenantId);
         var member = await FindMemberAsync(tenantId, ParseGuid(userId), includeRoles: true)

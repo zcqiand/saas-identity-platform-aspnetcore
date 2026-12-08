@@ -13,8 +13,9 @@ using Xunit;
 namespace Saas.Identity.AspNetCore.Tests;
 
 /// <summary>
-/// M00.F02 — 成员六端点扁平 TenantMemberUserView（ADR-0032）+ invitation 嵌套 TenantMemberView（I42 方案 C）
+/// M00.F02 — 成员六端点扁平 TenantMemberUserView（ADR-0032）
 /// + status 枚举显式映射（DB 0=disabled/1=active/2=invited/3=suspended ↔ 生成枚举 Active=0/Invited=1/Suspended=2/Disabled=3）。
+/// invitations 测试已随端点退役删除（2026-12-08 人裁①，shared op 移除全家族回放）。
 /// </summary>
 public class TenantMembersControllerTests
 {
@@ -44,29 +45,6 @@ public class TenantMembersControllerTests
         Id = Guid.NewGuid(), TenantId = TenantId, UserId = userId, MemberName = "m",
         Status = status, CreatedAt = DateTime.UtcNow, UpdatedAt = DateTime.UtcNow,
     };
-
-    [Fact]
-    [Trait("Fn", "M00.F02.I06")]
-    public async Task Invitations_createsInvitedUserAndActiveMember_nestedViewUnchanged()
-    {
-        var (db, ctrl) = Make("invite-1");
-        var email = "newbie@example.com";
-        var dto = await ctrl.Invitations(TenantId.ToString(), new Body3 { Email = email });
-
-        // I42 oracle：user.status="invited"，member.status="active"，memberName=username
-        // ADR-0032：invitations 保持嵌套 TenantMemberView 不动
-        Assert.Equal(SysUserStatus.Invited, dto.User.Status);
-        Assert.Equal(TenantMemberStatus.Active, dto.Member.Status);
-        Assert.Equal(email, dto.User.Email);
-        Assert.Equal(email, dto.Member.MemberName);
-        Assert.Equal(email, dto.User.Username);
-
-        // 真 user 行落库（DB smallint 2=invited）
-        var user = await db.SysUsers.SingleAsync(u => u.Email == email);
-        Assert.Equal((short)2, user.Status);
-        var member = await db.TenantMembers.SingleAsync(m => m.UserId == user.Id);
-        Assert.Equal((short)1, member.Status);
-    }
 
     [Fact]
     [Trait("Fn", "M00.F02.I01")]
@@ -226,7 +204,7 @@ public class TenantMembersControllerTests
         db.TenantMembers.Add(MakeMember(uid, status: 1));
         await db.SaveChangesAsync();
 
-        await ctrl.Status(TenantId.ToString(), uid.ToString(), new Body4 { Status = TenantMemberStatus.Disabled });
+        await ctrl.Status(TenantId.ToString(), uid.ToString(), new Body3 { Status = TenantMemberStatus.Disabled });
         var m = await db.TenantMembers.FirstAsync(x => x.UserId == uid);
         Assert.Equal((short)0, m.Status); // DB disabled=0，不是枚举编号 3
     }
@@ -244,12 +222,12 @@ public class TenantMembersControllerTests
         await db.SaveChangesAsync();
 
         // suspended → DB 3（ADR-0032 4 值码表；反向 ToDb 同步）
-        var dto = await ctrl.Status(TenantId.ToString(), uid.ToString(), new Body4 { Status = TenantMemberStatus.Suspended });
+        var dto = await ctrl.Status(TenantId.ToString(), uid.ToString(), new Body3 { Status = TenantMemberStatus.Suspended });
         Assert.Equal(TenantMemberStatus.Suspended, dto.Status);
         Assert.Equal((short)3, (await db.TenantMembers.FirstAsync(x => x.UserId == uid)).Status);
 
         // 回 active
-        var back = await ctrl.Status(TenantId.ToString(), uid.ToString(), new Body4 { Status = TenantMemberStatus.Active });
+        var back = await ctrl.Status(TenantId.ToString(), uid.ToString(), new Body3 { Status = TenantMemberStatus.Active });
         Assert.Equal(TenantMemberStatus.Active, back.Status);
         Assert.Equal((short)1, (await db.TenantMembers.FirstAsync(x => x.UserId == uid)).Status);
     }

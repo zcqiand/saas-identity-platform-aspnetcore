@@ -6,7 +6,7 @@
     "features": 13,
     "items": 55
   },
-  "warnings_total": 107,
+  "warnings_total": 108,
   "warnings": {
     "已上线但无设计映射": [
       "M00.F01.I01",
@@ -60,6 +60,7 @@
     ],
     "已上线但无测试引用": [
       "M00.F01.I05",
+      "M00.F02.I06",
       "M00.F04.I01",
       "M01.F02.I01",
       "M04.F01.I03",
@@ -138,7 +139,7 @@
       "tests": [
         "Saas.Identity.AspNetCore.Tests.TenantStatusTwoStateTests.MapTenantStatus_readsTwoStateCanonical(db: 0, expected: Suspended)",
         "Saas.Identity.AspNetCore.Tests.TenantStatusTwoStateTests.MapTenantStatus_readsTwoStateCanonical(db: 1, expected: Active)",
-        "output\\saas-identity-platform-contract-test\\tests\\admin-tenants.test.ts:1024 (path)"
+        "output\\saas-identity-platform-contract-test\\tests\\admin-tenants.test.ts:1077 (path)"
       ],
       "entry": []
     },
@@ -150,7 +151,7 @@
       "flows": [],
       "designs": [],
       "tests": [
-        "output\\saas-identity-platform-contract-test\\tests\\admin-tenants.test.ts:1024 (path)"
+        "output\\saas-identity-platform-contract-test\\tests\\admin-tenants.test.ts:1077 (path)"
       ],
       "entry": []
     },
@@ -214,7 +215,7 @@
         "output\\saas-identity-platform-contract-test\\tests\\tenant-members-read.test.ts:1021 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\tenant-members-read.test.ts:2597 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\tenant-members-relink.test.ts:1201 (path)",
-        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write-2.test.ts:1396 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write-2.test.ts:1401 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write.test.ts:987 (path)"
       ],
       "entry": []
@@ -231,7 +232,7 @@
         "output\\saas-identity-platform-contract-test\\tests\\tenant-members-read.test.ts:1021 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\tenant-members-read.test.ts:2597 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\tenant-members-relink.test.ts:1201 (path)",
-        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write-2.test.ts:1396 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write-2.test.ts:1401 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write.test.ts:987 (path)"
       ],
       "entry": []
@@ -268,7 +269,9 @@
       "flows": [],
       "designs": [],
       "tests": [
-        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-read.test.ts:3771 (path)"
+        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-read.test.ts:3771 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write-2.test.ts:755 (annot)",
+        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write-2.test.ts:8566 (annot)"
       ],
       "entry": []
     },
@@ -279,10 +282,7 @@
       "requirements": [],
       "flows": [],
       "designs": [],
-      "tests": [
-        "Saas.Identity.AspNetCore.Tests.TenantMembersControllerTests.Invitations_createsInvitedUserAndActiveMember_nestedViewUnchanged",
-        "output\\saas-identity-platform-contract-test\\tests\\tenant-members-write-2.test.ts:8595 (annot)"
-      ],
+      "tests": [],
       "entry": []
     },
     "M00.F02.I07": {
@@ -409,6 +409,8 @@
         "Saas.Identity.AspNetCore.Tests.TenantRoleMenusControllerTests.MenusPut_returnsGrantAggregate",
         "Saas.Identity.AspNetCore.Tests.TenantRoleMenusControllerTests.MenusPut_unknownRole_throws404",
         "output\\saas-identity-platform-contract-test\\tests\\tenant-role-menus-write.test.ts:1223 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\tenant-role-menus-write.test.ts:6171 (annot)",
+        "output\\saas-identity-platform-contract-test\\tests\\tenant-role-menus-write.test.ts:6288 (annot)",
         "output\\saas-identity-platform-contract-test\\tests\\tenant-roles-read.test.ts:3965 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\tenant-roles-write.test.ts:1193 (path)"
       ],
@@ -735,13 +737,15 @@
       "flows": [],
       "designs": [],
       "tests": [
+        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:10770 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:1799 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:2700 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:3431 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:4566 (path)",
         "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:5331 (path)",
-        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:8048 (path)",
-        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:9541 (path)"
+        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:6229 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:6564 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:9277 (path)"
       ],
       "entry": []
     },
@@ -754,12 +758,12 @@
       "designs": [],
       "tests": [
         "Saas.Identity.AspNetCore.Tests.OauthTokenRaceTests.Exchange_replayAfterClaimIsRejected_andLoserIssuesNothing",
-        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:11105 (path)",
-        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:12055 (path)",
-        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:6035 (path)",
-        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:7267 (path)",
-        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:8493 (path)",
-        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:9983 (path)"
+        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:11212 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:12334 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:13284 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:7264 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:8496 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\oauth.test.ts:9722 (path)"
       ],
       "entry": []
     },

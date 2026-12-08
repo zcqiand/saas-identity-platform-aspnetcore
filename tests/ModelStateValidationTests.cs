@@ -135,4 +135,23 @@ public class ModelStateValidationTests : IClassFixture<ModelStateValidationTests
         var body = await BodyAsync(resp);
         Assert.Equal(name, body.GetProperty("username").GetString());
     }
+
+    [Fact]
+    public async Task OauthAuthorize_missingScope_returns400InvalidRequest()
+    {
+        var tenantId = SeedTenant($"t-msv-{Guid.NewGuid():N}");
+        using var client = ClientFor(tenantId);
+
+        // 契约 scope 改必填（2026-12-08 人裁③，shared 0aa9bf7：AuthorizeCodeRequest.scope
+        // optional→@minLength(1) 必填）。DTO [Required] 拦在模型层 → 全局 filter 同一
+        // 400 INVALID_REQUEST 形状。回归锁：此前 scope 可缺（控制器内 ?? "" 兜底走
+        // INVALID_SCOPE 400），契约收紧后缺字段必须在验证层拒绝，不得再进控制器。
+        var resp = await client.PostAsync(
+            "api/v1/oauth/authorize",
+            Json("""{"clientId":"no-such-client","redirectUri":"https://app.example.com/cb","responseType":"code","state":"st-missing-scope"}"""));
+
+        Assert.Equal(HttpStatusCode.BadRequest, resp.StatusCode);
+        var body = await BodyAsync(resp);
+        Assert.Equal("INVALID_REQUEST", body.GetProperty("code").GetString());
+    }
 }
