@@ -1,29 +1,29 @@
-# SaaS 多租户多应用身份平台 · ASP.NET Core 后端
+# SaaS Multi-Tenant Multi-App Identity Platform · ASP.NET Core Backend
 
-简体中文 | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md)
+English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md)
 
-SaaS 多租户多应用身份平台的 C# 后端 —— NSwag codegen abstract Controllers + 手写 partial 实现（属于 saas-identity 多栈家族）。
+The C# backend of the SaaS Multi-Tenant Multi-App Identity Platform — NSwag codegen abstract Controllers + handwritten partial implementations (part of the saas-identity multi-stack family).
 
-本仓为《（书稿信息待补）》案例（待补）的可运行配套工程，是书稿代码块的 **source of truth**。
+This repository is the runnable companion project for the case of "(book info TBD)" (TBD) and serves as the **source of truth** for the book's code blocks.
 
-## 快速开始
+## Quick Start
 
 ```bash
 dotnet restore
-dotnet test                        # 全量测试（xUnit，串行）
-bash scripts/gen-shared.sh         # 改了 shared 仓后同步 NSwag 产物
-dotnet run --project src           # 本地起服务
+dotnet test                        # Full test suite (xUnit, serial)
+bash scripts/gen-shared.sh         # Regenerate NSwag artifacts after changing the shared repo
+dotnet run --project src           # Start the service locally
 ```
 
-## 功能特性
+## Features
 
-- NSwag 读 shared OpenAPI 生成 11 个 abstract base Controller + 33 个 DTO record
-- 手写 partial 类 `src/Controllers/Implementation/` 承接业务；InMemoryStore 运行时存储（重启丢失）
-- JwtBearer + tenant_id claim 校验（TenantGuard，每个 tenant-scoped endpoint 第一行调）
+- NSwag reads the shared OpenAPI to generate 11 abstract base Controllers + 33 DTO records
+- Handwritten partial classes under `src/Controllers/Implementation/` carry the business logic; InMemoryStore as the runtime store (lost on restart)
+- JwtBearer + tenant_id claim validation (TenantGuard, called on the first line of every tenant-scoped endpoint)
 
-## 技术栈
+## Tech Stack
 
-| 技术 | 版本 |
+| Technology | Version |
 | :--- | :--- |
 | .NET | 8.0 (net8.0) |
 | JwtBearer | 8.0.0 |
@@ -33,31 +33,31 @@ dotnet run --project src           # 本地起服务
 | xUnit | 2.9.0 |
 | Moq | 4.20.70 |
 
-> 依赖版本与 `version-lock.json` 的 `version_lock` 一致，不引入 lock 外的库。
+> Dependency versions match `version_lock` in `version-lock.json`; no libraries outside the lock are introduced.
 
-## 配套书籍及章节映射
+## Companion Books and Chapter Mapping
 
-| 章 | 主题 | 对应源文件 |
+| Chapter | Topic | Source Files |
 | :--- | :--- | :--- |
-| （待补） | | |
+| (TBD) | | |
 
-### 书一《ASP.NET Core 从入门到项目实践》
+### Book 1 "ASP.NET Core: From Basics to Real-World Projects"
 
-- 书稿定位：xr-know-016，第 26、27、28、29、30、31 章正文代码块挂本仓 `source=` 锚点
-- 配套版本：`v0.3.33-20260928`（registry 冻结 tag，代码以此为准）
+- Book position: xr-know-016; the body code blocks of chapters 26, 27, 28, 29, 30 and 31 anchor to this repo via `source=`
+- Companion version: `v0.3.33-20260928` (registry frozen tag; the code follows this tag)
 
-| 章 | 章题 | 对应源文件 |
+| Chapter | Chapter Title | Source Files |
 | :--- | :--- | :--- |
-| 26 | Identity 用户体系 | `src/Controllers/Implementation/AdminTenantsController.cs` + `src/Controllers/Implementation/TenantMembersController.cs` + `src/Controllers/Implementation/TenantRolesController.cs` + `src/Controllers/Implementation/TenantRoleMenusController.cs` + `src/Controllers/Implementation/MeController.cs` + `src/Controllers/Implementation/TenantApplicationsController.cs` |
-| 27 | JWT 与 API 鉴权 | `src/Controllers/Implementation/AuthApi.cs` |
-| 28 | OAuth/OIDC 与外部登录 | `src/Controllers/Implementation/AdminClientsController.cs` + `src/Controllers/Implementation/ClientsController.cs` + `src/Controllers/Implementation/OAuthController.cs` |
-| 29 | 数据保护与安全加固 | `src/Security/FailedLoginStore.cs` + `src/Security/TenantGuard.cs` |
-| 30 | 单元测试：xUnit 与 Moq | `src/Security/FailedLoginStore.cs` |
-| 31 | 集成测试与 Testcontainers | `tests/ErrorSemanticsTests.cs` + `tests/ModelStateValidationTests.cs` |
-## 快速链接
+| 26 | Identity User System | `src/Controllers/Implementation/AdminTenantsController.cs` + `src/Controllers/Implementation/TenantMembersController.cs` + `src/Controllers/Implementation/TenantRolesController.cs` + `src/Controllers/Implementation/TenantRoleMenusController.cs` + `src/Controllers/Implementation/MeController.cs` + `src/Controllers/Implementation/TenantApplicationsController.cs` |
+| 27 | JWT and API Authentication | `src/Controllers/Implementation/AuthApi.cs` |
+| 28 | OAuth/OIDC and External Login | `src/Controllers/Implementation/AdminClientsController.cs` + `src/Controllers/Implementation/ClientsController.cs` + `src/Controllers/Implementation/OAuthController.cs` |
+| 29 | Data Protection and Security Hardening | `src/Security/FailedLoginStore.cs` + `src/Security/TenantGuard.cs` |
+| 30 | Unit Testing: xUnit and Moq | `src/Security/FailedLoginStore.cs` |
+| 31 | Integration Testing and Testcontainers | `tests/ErrorSemanticsTests.cs` + `tests/ModelStateValidationTests.cs` |
+## Quick Links
 
-- [CLAUDE.md](CLAUDE.md) — 开发约定与编码规范
-- [系统架构.md](docs/ARCHITECTURE.md) — 结构 / 边界 / 数据流 / 决策
-- [功能规格.md](docs/functions/function-tree.md) — 功能名称、描述与验收标准
-- [未来开发计划](PLAN.md) — 待办与迭代方向
-- [更新日志](CHANGELOG.md) — 版本变更记录
+- [CLAUDE.md](CLAUDE.md) — Development conventions and coding standards
+- [系统架构.md](docs/ARCHITECTURE.md) — Structure / Boundaries / Data Flow / Decisions
+- [功能规格.md](docs/functions/function-tree.md) — Feature names, descriptions, and acceptance criteria
+- [Future Development Plan](PLAN.md) — TODOs and iteration roadmap
+- [Changelog](CHANGELOG.md) — Version change history

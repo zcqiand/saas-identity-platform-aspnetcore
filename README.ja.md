@@ -1,6 +1,6 @@
 # SaaS マルチテナント・マルチアプリケーション ID プラットフォーム · ASP.NET Core バックエンド
 
-[简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | 日本語
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | 日本語
 
 SaaS マルチテナント・マルチアプリケーション ID プラットフォームの C# バックエンド —— NSwag codegen による abstract Controller + 手書き partial 実装（saas-identity マルチスタックファミリーの一員）。
 
