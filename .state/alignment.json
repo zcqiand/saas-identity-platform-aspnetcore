@@ -6,7 +6,7 @@
     "features": 13,
     "items": 55
   },
-  "warnings_total": 105,
+  "warnings_total": 104,
   "warnings": {
     "已上线但无设计映射": [
       "M00.F01.I01",
@@ -60,7 +60,6 @@
     "已上线但无测试引用": [
       "M00.F01.I05",
       "M00.F04.I01",
-      "M01.F02.I01",
       "M04.F01.I03",
       "M04.F04.I03",
       "M04.F04.I05",
@@ -289,9 +288,7 @@
       "requirements": [],
       "flows": [],
       "designs": [],
-      "tests": [
-        "Saas.Identity.AspNetCore.Tests.TenantMembersControllerTests.RolesPut_replacesRoles_withinTenantScope"
-      ],
+      "tests": [],
       "entry": []
     },
     "M00.F02.I08": {
@@ -509,7 +506,9 @@
       "requirements": [],
       "flows": [],
       "designs": [],
-      "tests": [],
+      "tests": [
+        "Saas.Identity.AspNetCore.Tests.TenantMembersControllerTests.RolesPut_replacesRoles_withinTenantScope"
+      ],
       "entry": []
     },
     "M01.F03.I01": {
