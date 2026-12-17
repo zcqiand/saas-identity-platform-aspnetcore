@@ -4,6 +4,7 @@
 
 
 ## [Unreleased]
+- docs(env): **`.env.example` DATABASE_URL 改 Npgsql keyword 形（2026-12-17，挂账 5.146③）**——原模板文档为 `postgresql://` URI 形，Npgsql 不解析（URI 进程序启动即吊死）；本仓 ci.yml 起服步 keyword 覆写已在案（run be95d85 批），模板口径随 keyword 形修正 + 须 keyword 形注释钉死。lab-management-system-aspnetcore 同款模板本就 keyword 形无需改。
 - ci(contract-baseline): **contract-baseline job 接线——本仓 vs nextjs 基准比对双闸
   （REQ-2026-046，2026-12-15 人裁）**——job 形状照 saas-fastapi 正典镜像（ephemeral PG
   saas_p2_test + sibling clone shared/nextjs/contract-test + shared migrate/seed +
