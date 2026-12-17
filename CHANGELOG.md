@@ -4,6 +4,13 @@
 
 
 ## [Unreleased]
+- ci(contract-baseline): **contract-baseline job 接线——本仓 vs nextjs 基准比对双闸
+  （REQ-2026-046，2026-12-15 人裁）**——job 形状照 saas-fastapi 正典镜像（ephemeral PG
+  saas_p2_test + sibling clone shared/nextjs/contract-test + shared migrate/seed +
+  nextjs :5101 + 本仓 :5104 双起服 + CT 全量 `CONTRACT_TARGETS=nextjs,aspnetcore`）；
+  deploy.needs 扩双闸 `[test, contract-baseline]`；本仓指纹：Npgsql 只认 keyword 形式
+  连接串，起服步 step 级覆盖 DATABASE_URL（job 级 URI 形式留 nextjs/CT 用）；
+  本地盘点 214/214 全绿（2026-12-17 Task 14）。
 - docs(tree)+test: **M00.F02.I06/I07 废弃镜像落盘 + 错锚清理（2026-12-08 人裁①，
   用户令「改成已废弃并清理相关内容」）**——function-tree.md 两行原位翻转镜像
   shared 正典（~~划线+已废弃注记+状态已废弃，tree_change --approve 令牌正门，
