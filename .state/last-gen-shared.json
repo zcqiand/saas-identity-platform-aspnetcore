@@ -1,10 +1,10 @@
 {
-  "api_synced_sha": "0aa9bf7251d1782c9ff2541e446ca66663b8654e",
-  "api_synced_at": "2026-12-08T04:31:27.225274+00:00",
+  "api_synced_sha": "47ad8c1c93b8e4818c155a96abdac4bdffd0eae8",
+  "api_synced_at": "2026-12-22T10:30:37.498122+00:00",
   "api_synced_cmd": "gen-shared.sh",
-  "shared_sha": "0aa9bf7251d1782c9ff2541e446ca66663b8654e",
+  "shared_sha": "47ad8c1c93b8e4818c155a96abdac4bdffd0eae8",
   "consumer_repo": "saas-identity-platform-aspnetcore",
-  "db_synced_sha": "0aa9bf7251d1782c9ff2541e446ca66663b8654e",
-  "db_synced_at": "2026-12-08T05:18:40.917341+00:00",
+  "db_synced_sha": "47ad8c1c93b8e4818c155a96abdac4bdffd0eae8",
+  "db_synced_at": "2026-12-22T05:32:12.997738+00:00",
   "db_synced_cmd": "scaffold-dbcontext.sh"
 }
