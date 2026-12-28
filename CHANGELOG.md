@@ -4,6 +4,7 @@
 
 
 ## [Unreleased]
+- chore(gen-shared): marker 刷至 shared ff07347（2026-12-28 CT SSOT §3 staleness 收账）——本批 shared i18n 种子 B 案推进的机械连带，gen 复跑生成物零 diff，仅补 marker 同步账。
 - chore(gen-shared): marker 刷至 shared 47ad8c1（2026-12-22 CT SSOT §3 staleness 零 diff 收账批）——invitations 死模型清理镜像已随 0aa9bf7 回放波在库，gen 复跑生成物零 diff（NSwag 全链复跑），仅补 marker 同步账。本仓门 2026-12-22 收工 --all run3 轮 rc=0（树字节不变）。
 - docs(env): **`.env.example` DATABASE_URL 改 Npgsql keyword 形（2026-12-17，挂账 5.146③）**——原模板文档为 `postgresql://` URI 形，Npgsql 不解析（URI 进程序启动即吊死）；本仓 ci.yml 起服步 keyword 覆写已在案（run be95d85 批），模板口径随 keyword 形修正 + 须 keyword 形注释钉死。lab-management-system-aspnetcore 同款模板本就 keyword 形无需改。
 - ci(contract-baseline): **contract-baseline job 接线——本仓 vs nextjs 基准比对双闸
